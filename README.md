@@ -31,3 +31,6 @@ Daily missions + streak, skins, badges, zone twists, weekly leaderboard, ♛ cro
 
 ## Music
 Ten generated tracks share one tempo (108 BPM) and key, so switches land on a bar line and stay in time. A new track starts every 3,000 m. Off by default.
+
+## Daily run, surprises
+Daily Run: same seeded track for everyone each (UTC) day, normal speed, own board (run supabase_v3.sql once). Every 1,000 m an event: coin storm, pulse field, rapid run, zigzag or warp. Music: 17 tracks, a new one every 1,000 m.
