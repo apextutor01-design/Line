@@ -91,49 +91,16 @@ const ctx=()=>{if(!ac&&AC){ac=new AC();mg=ac.createGain();mg.gain.value=.9;mg.co
 function tone(f,t0,d,tp,v,f2){const o=ac.createOscillator(),g=ac.createGain();o.type=tp;o.frequency.setValueAtTime(f,t0);if(f2)o.frequency.exponentialRampToValueAtTime(f2,t0+d);g.gain.setValueAtTime(.0001,t0);g.gain.exponentialRampToValueAtTime(v,t0+.012);g.gain.exponentialRampToValueAtTime(.0001,t0+d);o.connect(g);g.connect(mg);o.start(t0);o.stop(t0+d+.02)}
 function noise(t0,d,v){const n=ac.createBufferSource(),g=ac.createGain();n.buffer=nb;g.gain.setValueAtTime(v,t0);g.gain.exponentialRampToValueAtTime(.0001,t0+d);n.connect(g);g.connect(mg);n.start(t0);n.stop(t0+d)}
 function beep(f,d,tp,v,f2){if(!S.sfx)return;try{if(ctx())tone(f,ac.currentTime,d,tp||'sine',v||.04,f2)}catch(e){}}
-/* the two supplied songs, then 17 generated tracks in the same key (F# minor / A major) and tempo families
-   136 BPM (like Game_1), 95 BPM (like Game_2) and 68 BPM (half of 136). Every switch lands on a bar line. */
-const TKEY=9,SCL=[0,2,4,5,7,9,11],mid=d=>60+TKEY+SCL[d%7]+12*Math.floor(d/7),fq=m=>440*Math.pow(2,(m-69)/12);
-const SONGS=[{u:'Game_1.mp3',bpm:135.6,off:.048,bars:15},{u:'Game_2.mp3',bpm:94.84,off:.444,bars:10}];
-const GEN=[
-{bpm:136,p:[0,4,5,3],l:['4-4-5-7-7-5-4-2-','2-2-4-5-5-4-2-1-','5-5-7-9-9-7-5-4-','3-3-5-7-5-3-2-0-'],w:'square',lv:.011,dr:5,bs:2,ar:1,pd:.008},
-{bpm:136,p:[5,3,0,4],l:['7-.7-.5-4-.5-.7-','5-.5-.3-5-.7-.5-','4-.4-.7-9-.7-.4-','2-.2-.4-5-.4-.2-'],w:'triangle',lv:.03,dr:5,bs:1,ar:1,pd:.012},
-{bpm:95,p:[0,5,3,4],l:['4-------5-------','7-------5-------','5---7---9-------','7---5---4-------'],w:'sine',lv:.035,dr:1,bs:0,ar:3,pd:.02},
-{bpm:95,p:[5,3,0,4],l:['5-.7-.9---7-.5-.','3-.5-.7---5-.3-.','4-.7-.9---7-.4-.','2-.4-.5-.-4-.2-.'],w:'triangle',lv:.03,dr:4,bs:1,ar:1,pd:.015},
-{bpm:68,p:[0,3,0,4],l:['4---------2-----','3-----5---------','4---------7-----','5-----4---2-----'],w:'sine',lv:.03,dr:0,bs:0,ar:3,pd:.02},
-{bpm:136,p:[3,4,5,5],l:['3-5-7-7-9-7-5-3-','4-6-8-8-9-8-6-4-','5-7-9-9-7-5-7-9-','9-7-5-7-9-------'],w:'square',lv:.01,dr:5,bs:2,ar:1,pd:.008},
-{bpm:95,p:[3,0,4,5],l:['5-----7---5---3-','4-----7---9---7-','6-----4---2---4-','5-------7-------'],w:'sine',lv:.035,dr:1,bs:0,ar:3,pd:.022},
-{bpm:95,p:[5,4,3,2],l:['5---7---5---4---','4---6---4---2---','3---5---7---5---','2---4---6---9---'],w:'triangle',lv:.03,dr:4,bs:1,ar:1,pd:.015},
-{bpm:68,p:[0,2,3,0],l:['2-------4-------','4-------6-------','5-------3-------','4---------7-----'],w:'sine',lv:.03,dr:0,bs:0,ar:3,pd:.022},
-{bpm:136,p:[0,3,4,5],l:['7-7-9-7-5-4-2-4-','5-5-7-5-3-5-7-5-','4-4-6-8-9-8-6-4-','5-7-9-9-7-5-4-2-'],w:'sawtooth',lv:.009,dr:5,bs:2,ar:1,pd:.008},
-{bpm:136,p:[0,5,3,4],l:['7-.9-.7-.4-.5-7-','9-.7-.5-.7-.9-.7','5-.7-.8-.7-.5-.3','4-.6-.8-.6-.4-.2'],w:'square',lv:.01,dr:5,bs:2,ar:1,pd:.008},
-{bpm:95,p:[5,3,0,4],l:['7-------9-----7-','5-------7-----5-','4-----2---4---7-','6-----4---2-----'],w:'sine',lv:.035,dr:1,bs:0,ar:3,pd:.022},
-{bpm:68,p:[0,4,5,3],l:['7-----9-----4---','8-----6-----4---','9-----7-----5---','7-----5-----3---'],w:'sine',lv:.03,dr:0,bs:0,ar:3,pd:.022},
-{bpm:95,p:[3,4,5,2],l:['5-.7-.9-.7-.5-.7','6-.8-.9-.8-.6-.4','7-.9-.9-.7-.5-.7','6-.4-.2-.4-.6-.9'],w:'triangle',lv:.03,dr:4,bs:1,ar:1,pd:.015},
-{bpm:136,p:[0,3,0,4],l:['4-4-7-7-9-9-7-4-','3-3-5-5-7-7-5-3-','4-4-7-7-9-9-7-4-','2-2-4-4-6-6-8-9-'],w:'sawtooth',lv:.009,dr:5,bs:2,ar:1,pd:.008},
-{bpm:68,p:[0,3,4,0],l:['2---4---7---4---','3---5---7---5---','4---6---8---6---','7---------4-----'],w:'sine',lv:.03,dr:0,bs:0,ar:3,pd:.022},
-{bpm:95,p:[5,4,3,4],l:['9-----7---5---7-','8-----6---4---6-','7-----5---3---5-','6---4---2-------'],w:'triangle',lv:.03,dr:1,bs:0,ar:3,pd:.02}];
-const TR=[{song:0},{song:1}].concat(GEN),ORD=[0,1].concat([0,10,3,2,1,4,5,13,11,14,8,7,12,9,16,6,15].map(i=>i+2));
-const pickT=n=>TR[n].song!==undefined&&!SBUF[TR[n].song]?ORD[2]:n;
+/* the two supplied songs alternate every 1,500 m; each switch lands on a bar line of the song that is playing */
+const SONGS=[{u:'Game_1.mp3',bpm:135.6,off:.048,bars:15},{u:'Game_2.mp3',bpm:94.84,off:.444,bars:10}],ORD=[0,1];
+const pickT=n=>SBUF[n]?n:(SBUF[1-n]?1-n:n);
 async function loadSongs(){if(sbLoad||!ctx())return;sbLoad=1;for(let i=0;i<SONGS.length;i++){try{const r=await fetch(SONGS[i].u),ab=await r.arrayBuffer(),b=await new Promise((ok,no)=>ac.decodeAudioData(ab,ok,no)),m=ac.createBuffer(1,b.length,b.sampleRate),d=m.getChannelData(0),l=b.getChannelData(0),r2=b.numberOfChannels>1?b.getChannelData(1):l;for(let k=0;k<b.length;k++)d[k]=(l[k]+r2[k])*.5;SBUF[i]=m}catch(e){sbLoad=0}}}
 function startSong(i,t0){const D=SONGS[i];if(!SBUF[i])return false;const g=ac.createGain(),n=ac.createBufferSource();n.buffer=SBUF[i];n.loop=true;n.loopStart=D.off;n.loopEnd=D.off+D.bars*240/D.bpm;g.gain.setValueAtTime(.0001,t0);g.gain.linearRampToValueAtTime(.3,t0+.03);n.connect(g);g.connect(mg);n.start(t0,D.off);sn=n;sg=g;st0=t0;return true}
 function stopSong(t1){if(!sn)return;try{sg.gain.setValueAtTime(.3,Math.max(ac.currentTime,t1-.2));sg.gain.linearRampToValueAtTime(.0001,t1+.1);sn.stop(t1+.12)}catch(e){}}
-function mstep(t0){const k=mst&63,sp=k&15,bar=k>>4;
- if(!sp&&mwant!==mtk){if(TR[mwant].song!==undefined){if(startSong(TR[mwant].song,t0)){mtk=mwant;return}}else mtk=mwant}
- const T=TR[mtk],SP=60/T.bpm/4,r=T.p[bar],bm=mid(r)-24;
- if(T.dr){const d=T.dr;let kk=false;if(d===1)kk=sp===0;else if(d===2)kk=sp%4===0;else if(d===3)kk=sp===0||sp===10;else if(d===4)kk=sp===0||sp===7||sp===10;else if(d===5)kk=sp%4===0||sp===14;
-  if(kk)tone(120,t0,.16,'sine',.07,42);if(d>1&&(sp===4||sp===12))noise(t0,.12,d>3?.035:.03);
-  if(d===2&&sp%2===0)noise(t0,.03,.012);else if(d===3&&sp%2===0)noise(t0,.03,.007);else if(d>3)noise(t0,.025,sp%2?.005:.009)}
- if(T.bs===0){if(!sp)tone(fq(bm),t0,SP*15,'sine',.055)}else if(T.bs===1){if(sp%4===0)tone(fq(bm),t0,SP*3.4,'sine',.05)}else if(sp%2===0)tone(fq(bm+(sp%4===2?12:0)),t0,SP*1.7,'triangle',.04);
- if(!sp)for(const d of[0,2,4])tone(fq(mid(r+d)-12),t0,SP*16,'sine',T.pd);
- const A=[0,2,4,7];if(T.ar===1&&sp%2===0)tone(fq(mid(r+A[(sp>>1)%4])),t0,SP*1.8,'triangle',.008);else if(T.ar===2)tone(fq(mid(r+A[sp%4])),t0,SP,'triangle',.006);else if(T.ar===3&&sp%4===0)tone(fq(mid(r+A[(sp>>2)%4])),t0,SP*3.6,'sine',.013);
- const ch=T.l[bar][sp];if(ch>='0'&&ch<='9'){let n=1;while(sp+n<16&&T.l[bar][sp+n]==='-')n++;tone(fq(mid(+ch)),t0,SP*n*.95,T.w,T.lv)}}
 function sched(){if(!ac||ac.state!=='running')return;const now=ac.currentTime;
- if(!sn&&TR[mtk].song!==undefined){const i=TR[mtk].song;if(SBUF[i])startSong(i,now+.08);return}
- if(sn){if(mwant!==mtk){const D=SONGS[TR[mtk].song],bl=240/D.bpm,tB=st0+Math.ceil((now+.12-st0)/bl)*bl,T=TR[mwant];stopSong(tB);if(T.song!==undefined){if(!startSong(T.song,tB))return}else{sn=null;mst=0;mnt=tB}mtk=mwant}return}
- if(mnt<now)mnt=now+.05;
- while(!sn&&mnt<now+.18){mstep(mnt);if(sn)break;mnt+=60/TR[mtk].bpm/4;mst++}}
-function music(){clearInterval(mx);mx=0;if(sn){try{sn.stop()}catch(e){}sn=null}if(!S.mus||!ctx())return;loadSongs();mst=0;mnt=ac.currentTime+.1;mtk=mwant;mx=setInterval(sched,40)}
+ if(!sn){if(SBUF[mtk])startSong(mtk,now+.08);return}
+ if(mwant!==mtk){const bl=240/SONGS[mtk].bpm,tB=st0+Math.ceil((now+.12-st0)/bl)*bl;stopSong(tB);if(!startSong(mwant,tB))return;mtk=mwant}}
+function music(){clearInterval(mx);mx=0;if(sn){try{sn.stop()}catch(e){}sn=null}if(!S.mus||!ctx())return;loadSongs();mtk=mwant;mx=setInterval(sched,40)}
 const vib=n=>{if(S.vib&&navigator.vibrate)try{navigator.vibrate(n)}catch(e){}};
 /* ---------- game state ---------- */
 let dist=0,pts=0,t=0,tm=1,turboT=0,abT=0,acd=0,gap=0,lastLane=0,slow=0,mag=0,shield=0,prot=0,dbl=0,bonus=0,rv=0,runBanked=0,ab=0,pc=0,kl=0,nm=0,iu=0,zr=0,pcT=[0,0,0,0],runDB=0,runPB=0,phx=0,zone=0,pwCool=4,lastSw=-9,lastFrom=0,obs=[],pk=[],tr=[],fl=0,rp=[],tapTimer=0,lastSc=-1,tmr=0,mct=0,tt=0,cdn=0,wall0=0,daily=0,R=Math.random,nextM=0,evOff=0,evNow=0,evShown=0,overAt=0,busyD=0,lastDy=0,rmode=0,rShown=0,zkp=0,sc5=0,rec=[],recD=[],runDone=[],lastPw='',lastBt='',skc='#fff',fin={sc:0,m:0,pts:0};
@@ -293,7 +260,7 @@ function draw(dt){
   $('tf').style.transform='scaleX('+(abT>0?abT/k.a:acd>0?1-acd/k.cd:1)+')';updBtn()}}
 let prev=0,ema=.0167,fc=0;
 function loop(ts){const raw=(ts-prev)/1000||0,dt=Math.min(.05,raw);prev=ts;
- if(state==='play')mwant=pickT(ORD[Math.floor(meters()/500)%ORD.length]);else if(state==='home')mwant=pickT(ORD[0]);
+ if(state==='play')mwant=pickT(ORD[Math.floor(meters()/1500)%ORD.length]);else if(state==='home')mwant=pickT(ORD[0]);
  if(state==='play'){update(dt);ema+=(raw-ema)*.03;if(++fc%120===0&&ema>.028&&q>0){q--;rs()}}
  else if(state==='count'){cdn-=dt;if(cdn<=0)go('play')}
  draw(state==='pause'||state==='count'?0:dt);if(FPS&&fc%30===0)$('fps').textContent=Math.round(1/ema)+' q'+q;requestAnimationFrame(loop)}
