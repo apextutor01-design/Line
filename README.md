@@ -36,5 +36,7 @@ Ten generated tracks share one tempo (108 BPM) and key, so switches land on a ba
 Daily Run: same seeded track for everyone each (UTC) day, normal speed, own board (run supabase_v3.sql once). Every 1,000 m an event: coin storm, pulse field, rapid run, zigzag or warp. Music: 17 tracks, a new one every 1,000 m.
 
 ## Music, zone challenges, coin rush
-Game_1.mp3 and Game_2.mp3 alternate every 1,500 m; each switch lands on a bar line of the song that is playing. Off by default.
+Game_1 to Game_6 play in order, one per 1,500 m, then repeat; each switch lands on a bar line of the song that is playing (tempo, first beat and bar count were measured per song). Off by default.
 Every 3,000 m the colors change and a new challenge starts (long walls, phantom, meteors, sliders, slalom). Every 5,000 m a 300 m coin rush runs (coin river, double coins, gold run).
+
+Best-run ghost: gold rival line with an ahead/behind label and edge markers; top-left shows points left to beat your best.
